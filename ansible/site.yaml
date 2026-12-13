@@ -28,5 +28,8 @@
   import_playbook: 'keyd.yaml'
 - name: 'Install packages'
   import_playbook: 'packages.yaml'
+- name: 'Configure udev'
+  import_playbook: 'udev.yaml'
+  when: 'not is_ci'
 - name: 'Enable Wayland'
   import_playbook: 'wayland.yaml'

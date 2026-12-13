@@ -1,0 +1,31 @@
+---
+- name: 'Configure udev'
+  hosts: 'localhost'
+
+  handlers:
+    - name: 'Reload udev rules'
+      ansible.builtin.command: 'udevadm control --reload'
+      changed_when: false
+
+    # Reloading applies new rules only to devices added afterwards, so replay events for the ones already present.
+    - name: 'Trigger udev for HID devices'
+      ansible.builtin.command: 'udevadm trigger --subsystem-match=hidraw'
+      changed_when: false
+
+  tasks:
+    # Keychron Launcher configures Keychron keyboards from Chrome over WebHID, and flashes them over WebUSB once they
+    # reboot into their STM32 DFU bootloader (`0483:df11`, as the STM32F401 in a Q6 Max does). Both need the logged-in
+    # user to open device nodes that are otherwise root's alone. `uaccess` grants that to the user at the active seat,
+    # but only if tagged before `73-seat-late.rules` acts on it.
+    - name: 'Let Keychron Launcher reach Keychron keyboards'
+      ansible.builtin.copy:
+        dest: '/etc/udev/rules.d/70-keychron.rules'
+        content: |
+          KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3434", TAG+="uaccess"
+          SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="df11", TAG+="uaccess"
+        owner: 'root'
+        group: 'root'
+        mode: '0644'
+      notify:
+        - 'Reload udev rules'
+        - 'Trigger udev for HID devices'
