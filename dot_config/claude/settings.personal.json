@@ -14,6 +14,7 @@
     "github@spence-claude-plugins": true,
     "invoices@spence-claude-plugins": true,
     "ndis@spence-claude-plugins": true,
+    "octoeverywhere@spence-claude-plugins": true,
     "photos@spence-claude-plugins": true,
     "pocketsmith@spence-claude-plugins": true,
     "unifi-sitemanager@unifi-plugins": true
