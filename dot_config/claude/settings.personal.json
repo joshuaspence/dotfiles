@@ -15,7 +15,17 @@
     "invoices@spence-claude-plugins": true,
     "ndis@spence-claude-plugins": true,
     "photos@spence-claude-plugins": true,
-    "pocketsmith@spence-claude-plugins": true
+    "pocketsmith@spence-claude-plugins": true,
+    "unifi-sitemanager@unifi-plugins": true
+  },
+  "extraKnownMarketplaces": {
+    "sirkirby/unifi-mcp": {
+      "autoUpdate": true,
+      "source": {
+        "source": "github",
+        "repo": "sirkirby/unifi-mcp"
+      }
+    }
   },
   "inputNeededNotifEnabled": true,
   "remoteControlAtStartup": true,
