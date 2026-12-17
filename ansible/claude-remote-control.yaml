@@ -1,0 +1,62 @@
+---
+- name: 'Configure Claude Code Remote Control'
+  hosts: 'localhost'
+
+  handlers:
+    - name: 'Reload user systemd'
+      become: false
+      when: 'not is_ci'
+      ansible.builtin.systemd_service:
+        daemon_reload: true
+        scope: 'user'
+
+  tasks:
+    - name: 'Create Claude Code Remote Control working directory'
+      become: false
+      ansible.builtin.file:
+        path: '~/workspace/claude.ai'
+        state: 'directory'
+        mode: '0755'
+
+    # `claude remote-control` lets claude.ai/code and the Claude mobile app drive sessions that run on this machine, but
+    # only while it runs. The unit lives under `/etc` so the sessions it starts cannot rewrite what launches them.
+    - name: 'Install Claude Code Remote Control service'
+      ansible.builtin.copy:
+        dest: '/etc/systemd/user/claude-remote-control.service'
+        content: |
+          [Unit]
+          Description=Claude Code Remote Control
+          Documentation=https://claude.ai/code
+
+          [Service]
+          Type=simple
+
+          # Without this a user service starts in `~`, where Remote Control refuses to run: home-directory trust is
+          # never saved. This one inherits its trust from `~/workspace`.
+          WorkingDirectory=%h/workspace/claude.ai
+          ExecStart=claude remote-control
+
+          # Remote Control reconnects by itself when the network drops while it runs, but exits with `EX_UNAVAILABLE`
+          # when started offline, as it is when the session starts before the network comes up. Retry only that, so a
+          # lasting failure such as an untrusted directory, which exits with 1, still stops the unit.
+          RestartForceExitStatus=69
+          RestartSec=10
+
+          [Install]
+          WantedBy=default.target
+        owner: 'root'
+        group: 'root'
+        mode: '0644'
+      notify: 'Reload user systemd'
+    - name: 'Flush handlers'
+      ansible.builtin.meta: 'flush_handlers'
+
+    # CI runs as root in a container, with no user manager to enable the service in.
+    - name: 'Enable Claude Code Remote Control service'
+      become: false
+      when: 'not is_ci'
+      ansible.builtin.systemd_service:
+        name: 'claude-remote-control'
+        scope: 'user'
+        enabled: true
+        state: 'started'
