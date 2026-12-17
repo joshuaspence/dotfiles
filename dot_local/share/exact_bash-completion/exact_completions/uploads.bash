@@ -1,0 +1,1 @@
+source <(uploads completion bash)
