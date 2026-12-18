@@ -509,6 +509,27 @@
           ansible.builtin.apt:
             name: 'unityhub'
 
+    - name: 'VHS'
+      block:
+        - name: 'Add Charm repository'
+          ansible.builtin.deb822_repository:
+            name: 'charm'
+            uris: 'https://repo.charm.sh/apt/'
+            suites: '*'
+            components: '*'
+            signed_by: 'https://repo.charm.sh/apt/gpg.key'
+          notify: 'Update APT cache'
+        - name: 'Flush handlers'
+          ansible.builtin.meta: 'flush_handlers'
+
+        # The `vhs` package declares no dependencies, though it shells out to `ttyd` and `ffmpeg` to record.
+        - name: 'Install VHS'
+          ansible.builtin.apt:
+            name:
+              - 'ffmpeg'
+              - 'ttyd'
+              - 'vhs'
+
     - name: 'VSCode'
       block:
         - name: 'Add VSCode repository'
