@@ -43,10 +43,10 @@
 - **Surround code references and paths with backticks.** The exception is referring to something by name rather than as
   a literal: Bash the shell, but `bash` the command.
 - **Wrap code, comments and prose at 120 characters, filled** — filled so no line carries to the next a word that would
-  fit on it; characters, not bytes, so an em-dash counts as one column, not three. Reflow with the formatter where one
-  exists rather than by hand; Markdown tables are exempt. So is anything GitHub renders as a comment — a pull request or
-  issue body, a comment, a review reply: it draws every newline as a line break, so a hard-wrapped paragraph there comes
-  out ragged. Write each paragraph and list item there as one line.
+  fit on it; display columns, not bytes, so an em-dash counts as one column, not three. Reflow with the formatter where
+  one exists rather than by hand; Markdown tables are exempt. So is anything GitHub renders as a comment — a pull
+  request or issue body, a comment, a review reply: it draws every newline as a line break, so a hard-wrapped paragraph
+  there comes out ragged. Write each paragraph and list item there as one line.
 - **A comment earns its place or goes.** Comments explain why, not what, and a stale one is a defect. Delete dead code
   rather than commenting it out — the history already has it, and a commented-out block is a comment that explains
   nothing.
