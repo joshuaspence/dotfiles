@@ -19,8 +19,8 @@
 - **Expose only the flags, options and settings strictly needed.** Adding an option later is backwards compatible but
   removing one is not, so a knob is cheap to add when something finally needs it and expensive to take away once callers
   depend on it — hold it back until then.
-- **Simplify aggressively.** Prefer the shorter form when it says the same thing, consolidate duplicates rather than
-  letting parallel copies drift, and drop compatibility nothing depends on yet. A change that adds words without adding
+- **Simplify aggressively.** Prefer the shorter form when it says the same thing and consolidate duplicates rather than
+  letting parallel copies drift; drop compatibility nothing depends on yet. A change that adds words without adding
   meaning is not an improvement.
 
 ## Testing
@@ -39,7 +39,7 @@
 ## Comments and prose
 
 - **Assume Markdown unless there is reason not to, even in code comments.** Fence code blocks with triple backticks,
-  mark italics with `*` and bold with `**`, and write links as `[name](url)`.
+  mark bold with `**` and write links as `[name](url)`.
 - **Surround code references and paths with backticks.** The exception is referring to something by name rather than as
   a literal: Bash the shell, but `bash` the command.
 - **Wrap code, comments and prose at 120 characters, filled** — filled so no line carries to the next a word that would
@@ -60,8 +60,7 @@
   of plain fields.
 - **Quote the evidence a claim rests on.** A claim that cannot be checked cannot be falsified, so name the identifier,
   capture or commit.
-- **Pad Markdown table columns to the widest cell**, write the separator row as `|-----|` and count widths in characters
-  rather than bytes.
+- **Pad Markdown table columns to the widest cell** and count widths in characters rather than bytes.
 - **Link to an anchor rather than naming a heading in prose.** `[Git](#git)`, not "the Git section".
 - **Skip the Oxford comma.** "foo, bar and baz", never "foo, bar, and baz".
 - **A title takes title case, a heading sentence case.** A title is a document's top-level `# H1`, a heading is every
