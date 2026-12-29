@@ -1,3 +1,14 @@
+{{- /*
+  Since Nautilus 47 the sidebar shows the XDG user directories only as bookmarks
+  (https://gitlab.gnome.org/GNOME/nautilus/-/commit/5c2f55663a). `xdg-user-dirs-update-gtk` seeds them only into an
+  empty bookmarks file, which this one never is, so they are listed here.
+*/ -}}
+file://{{ .chezmoi.homeDir }}/Desktop
+file://{{ .chezmoi.homeDir }}/Documents
+file://{{ .chezmoi.homeDir }}/Downloads
+file://{{ .chezmoi.homeDir }}/Music
+file://{{ .chezmoi.homeDir }}/Pictures
+file://{{ .chezmoi.homeDir }}/Videos
 {{ if .personal -}}
 file://{{ .chezmoi.homeDir }}/Dropbox/3D%20Printing/Models 3D Printing
 file://{{ .chezmoi.homeDir }}/Dropbox Dropbox
