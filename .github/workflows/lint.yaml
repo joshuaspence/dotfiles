@@ -88,7 +88,7 @@ jobs:
           path: '.home'
 
       - name: 'Setup shfmt'
-        uses: 'mfinelli/setup-shfmt@v4.0.1'
+        uses: 'mfinelli/setup-shfmt@v5.0.0'
       - name: 'Run shfmt'
         run: 'shfmt --diff --indent=2 --case-indent ${{ needs.shellcheck.outputs.files }}'
 
